@@ -1,6 +1,6 @@
 import { Globe2, Video } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
-import studentImage from '@/assets/figma/hero-student.png';
+import studentImage from '@/assets/figma/hero-student.webp';
 
 const AVATARS = [
   { initials: 'AS', className: 'bg-sun-300 text-brand-900' },

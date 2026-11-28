@@ -12,7 +12,7 @@ import { StudentShowcase } from '@/components/domain/StudentShowcase';
 import { CountUp } from '@/components/motion/CountUp';
 import { PATHS } from '@/app/router/paths';
 import { useDocumentTitle } from '@/lib/hooks/useDocumentTitle';
-import classroomImage from '@/assets/figma/about-classroom.png';
+import classroomImage from '@/assets/figma/about-classroom.webp';
 
 const STEPS = [
   {

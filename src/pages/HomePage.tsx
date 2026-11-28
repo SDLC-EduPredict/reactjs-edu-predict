@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import classroomImage from '@/assets/figma/about-classroom.png';
+import classroomImage from '@/assets/figma/about-classroom.webp';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, GraduationCap } from 'lucide-react';
 import { ButtonLink, Skeleton } from '@/components/ui';

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { CheckCircle2, GraduationCap } from 'lucide-react';
-import learnersIllustration from '@/assets/figma/learners-illustration.png';
+import learnersIllustration from '@/assets/figma/learners-illustration.webp';
 import { cn } from '@/lib/utils/cn';
 import { supportsViewTransitions } from '@/lib/utils/viewTransition';
 
