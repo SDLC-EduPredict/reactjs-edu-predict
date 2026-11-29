@@ -1,11 +1,12 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Bell, LogOut, Menu, X } from 'lucide-react';
+import { Bell, Globe, LogOut, Menu, X } from 'lucide-react';
 import { env } from '@/config/env';
 import { Avatar, PageLoader } from '@/components/ui';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { sidebarToggled } from '@/app/store/slices/uiSlice';
-import { portalLinks, type PortalKind } from '@/app/router/paths';
+import { PATHS, portalLinks, type PortalKind } from '@/app/router/paths';
+import { AppDownloadBadge } from '@/features/mobile-app/components/AppDownloadBadge';
 import { useCurrentUser, useLogout } from '@/features/auth/hooks/useAuth';
 import { useUnreadCount } from '@/features/notifications/hooks/useNotifications';
 import { useScrollReveal } from '@/lib/hooks/useScrollReveal';
@@ -86,6 +87,15 @@ export const PortalLayout = ({ portal }: { portal: PortalKind }) => {
         <div className="flex min-w-0 flex-1 items-center justify-between gap-3 pr-4 lg:pr-6">
           <h1 className="hidden truncate text-sm font-bold text-slate-900 md:block">{activeItem?.label ?? 'Dashboard'}</h1>
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
+            <Link
+              to={PATHS.home}
+              className="group inline-flex h-9 items-center gap-1.5 rounded-full bg-slate-100 px-3 text-xs font-semibold text-slate-700 transition hover:bg-brand-50 hover:text-brand-700"
+              aria-label="Go to the public website home page"
+              title="Home page"
+            >
+              <Globe className="h-4 w-4 transition-transform duration-500 group-hover:rotate-[360deg]" />
+              <span className="hidden md:inline">Home</span>
+            </Link>
             <ThemeToggle className="hidden sm:grid" />
             <Link to={notificationsPath} className="relative flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700" aria-label={`Notifications, ${unread} unread`}>
               <Bell key={unread} className={cn('h-4 w-4 origin-top', unread > 0 && 'animate-bell')} />
@@ -177,6 +187,16 @@ export const PortalLayout = ({ portal }: { portal: PortalKind }) => {
             </div>
           ))}
         </nav>
+        <div className="mt-6 space-y-2 border-t border-slate-100 pt-5">
+          <Link
+            to={PATHS.home}
+            className="group flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
+          >
+            <Globe className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-110" />
+            Back to website
+          </Link>
+          <AppDownloadBadge variant="compact" />
+        </div>
       </aside>
 
       <div className="flex min-h-screen flex-col pt-16 lg:pl-64">
